@@ -22,6 +22,26 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Extract SBW project
+        
+      - name: Ensure launcher drawable exists
+        run: |
+          mkdir -p project/app/src/main/res/drawable
+          if ! find project/app/src/main/res -type f -name 'ic_launcher_round.*' -print -quit | grep -q .; then
+            cat > project/app/src/main/res/drawable/ic_launcher_round.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp"
+              android:height="48dp"
+              android:viewportWidth="48"
+              android:viewportHeight="48">
+              <path
+                  android:fillColor="#FF2457A7"
+                  android:pathData="M8,8h32v32h-32z" />
+              <path
+                  android:fillColor="#FFFFFFFF"
+                  android:pathData="M14,14h5v20h-5z M22,14h5v20h-5z M30,14h5v20h-5z" />
+          </vector>
+          EOF
+          fi
         run: |
           mkdir -p project
           unzip -q SBW-ANDROID-v0.2.1.zip -d project
